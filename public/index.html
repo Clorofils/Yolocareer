@@ -25,6 +25,11 @@
     }
     h2 {
       margin-top: 2rem;
+      text-align: center;
+    }
+    h3 {
+      margin-top: 1rem;
+      text-align: center;
     }
     label {
       display: block;
@@ -87,62 +92,117 @@
 </head>
 <body>
   <div class="container">
-    <h1>Assistant d’orientation scolaire</h1>
-
+    <h1>Yolo Career</h1>
     <p>
-      Réponds aux questions ci-dessous pour recevoir une première piste d’orientation personnalisée.
+    <h3>Unlock ton futur</h3>
     </p>
-    <p class="info">
+    <p>
+      Réponds aux questions ci-dessous pour recevoir une première piste d’orientation personnalisée. 
+      Prends le temps, personne ne va voir tes réponses ni te juger. Plus t'es honnête avec toi même, plus la réponse sera précise.
+      Alors lache toi !
+    </p>
+
+    <form id="questionnaire-form">
+      <h2>1. Mon profil scolaire</h2>
+
+      <label for="serie">Série / Spécialités suivies en première :</label>
+      <input type="text" id="serie" name="serie" placeholder="Ex. : Maths / Physique-Chimie / SVT / Droit-Economie / Management / etc." />
+
+      <label for="terminale">Spécialité(s) gardée(s) en terminale :</label>
+      <input type="text" id="terminale" name="terminale" placeholder="Ex. : Maths et SES / Gestion-finance / etc" />
+
+      <label for="notes">Notes approximatives / niveau dans ces spécialités :</label>
+      <input type="text" id="notes" name="notes" placeholder="Ex. : Spé 1 : 15–17, je comprends vite, j’aime la logique, ou 8–10, je travaille mais j’ai du mal. Spé 2 : etc..." />
+      
+      <label for="reussi">Matières où je réussis le mieux :</label>
+      <input type="text" id="reussi" name="reussi" placeholder="Ex. : maths, SVT, français, philosophie, les matières de spé, etc..." />
+     
+      <label for="diffi">Matières où j’ai le plus de difficultés :</label>
+      <input type="text" id="diffi" name="diffi" placeholder="Ex. : maths, SVT, français, philosophie, les matières de spé, etc..." />
+
+      <h2>2. Mon MBTI (test de personnalité)</h2>
+
+        <label for="mbti">Ton type MBTI </label>
+        <input type="text" id="mbti" name="mbti" placeholder="Ex. : INFJ, ENFP, ISTP..." />
+
+      <label for="ressemble">Ce qui me ressemble dans ce type :</label>
+      <textarea id="ressemble" name="ressemble" placeholder="Ex. : créatif, introverti mais sociable, logique, organisé, emphatique, aime diriger, spontané, aime résoudre des problèmes, etc."></textarea>
+
+      <label for="parlepas">Ce qui ne me parle pas :</label>
+      <textarea id="parlepas" name="parlepas" placeholder="Ex. : on dit que je suis très structuré mais je ne le suis pas du tout”, “la partie ‘leader’ ne me correspond pas”, etc."></textarea>
+
+      <h2>3. Ce que j’aime faire</h2>
+
+      <label for="activités">Activités ou domaines qui m’intéressent :</label>
+      <textarea id="activités" name="activités" placeholder="Ex. : travailler avec les enfants, informatique, dessin, commerce, soins aux personnes..."></textarea>
+
+        <label for="passion">Mes passions / hobbies :</label>
+      <textarea id="passion" name="passion" placeholder="Ex. : esport, photographie, vélo, création de vidéos, lecture fantasy, piano, cuisine, voyage..."></textarea>
+
+        <label for="motiv">Ce qui me motive le plus dans une activité :</label>
+      <textarea id="motiv" name="motiv" placeholder="Ex. : créativité, concret, sentiment d’utilité, logique, variété, contact humain, défis, sécurité de l’emploi, flexibilité, autonomie…"></textarea>
+
+      <h2>4. Ce que je n’aime pas</h2>
+
+      <label for="evit">Activités que je veux éviter :</label>
+      <textarea id="evit" name="evit" placeholder="Ex. : parler devant 200 personnes, répétition, travail manuel, travail trop théorique, travail trop scientifique, tâches administratives, solitude complète, contact trop intense avec le public…"></textarea>
+
+      <label for="env">Environnements qui me conviennent mal :</label>
+      <textarea id="env" name="env" placeholder="Ex. : très strict, trop compétitif, trop bruyant, trop calme, trop lent, trop rapide, manque d’encadrement..."></textarea>
+
+        <h2>5. Mon fonctionnement personnel</h2>
+
+        <label for="rapport">Mon rapport au travail :</label>
+      <textarea id="rapport" name="rapport" placeholder="Ex. : très organisé / procrastinateur / efficace quand j’aime / pas autonome / très autonome / rigoureux / créatif mais désordonné…"></textarea>
+
+         <label for="pref">Préférence :</label>
+      <textarea id="pref" name="pref" placeholder="Ex. : travail seul / travail en groupe / alternance des deux / j’aime diriger / j’aime suivre un cadre…"></textarea>
+
+        <label for="stress">Stress :</label>
+      <textarea id="stress" name="stress" placeholder="Ex. : stress faible / moyen / élevé + “je stresse surtout avant les examens”, “le travail en équipe me stresse”, “je gère très bien la pression”, etc."></textarea>
+
+        <h2>6. Mon projet actuel (même flou)</h2>
+
+        <label for="idées">Idées d’orientation que j’ai déjà envisagées :</label>
+      <textarea id="idées" name="idées" placeholder="Ex. : Exemples larges : médecine, STAPS, droit, BTS commerce, BUT informatique, école d’art, prépa scientifique, psychologie, ingénierie, journalisme, design, marketing, social, gendarmerie, aéronautique, agriculture, écologie…"></textarea>
+
+        <label for="raisons">Raisons de ces idées :</label>
+      <textarea id="raisons" name="raisons" placeholder="Ex. : salaire, passion, débouchés, j’aime aider, j’aime créer, j’aime comprendre comment ça marche, j’aime les sciences humaines, etc."></textarea>
+
+        <label for="reco">On m’a recommandé :</label>
+      <textarea id="reco" name="reco" placeholder="Ex. : prof de maths m’a conseillé une prépa, parents me conseillent un BTS, amis me disent que je suis fait pour le commerce…"></textarea>
+
+        <h2>7. Contraintes ou préférences importantes</h2>
+
+        <label for="geo">Préférence géographique :</label>
+      <textarea id="geo" name="geo" placeholder="Ex. : aller à Paris/Lyon/Toulouse, vivre à la campagne, j’accepte toute la France, proche de la mer, pas trop loin de chez moi…"></textarea>
+
+            <label for="duree">Durée d’études envisagée :</label>
+      <select id="duree" name="duree">
+        <option value="">Je ne sais pas encore</option>
+        <option value="etudes-courtes">Plutôt des études courtes (BTS, BUT, etc.)</option>
+        <option value="etudes-longues">Plutôt des études longues (licence, master, école…)</option>
+        <option value="direct-travail">Plutôt travailler rapidement après le bac</option>
+      </select>
+
+        <label for="type">Type d’études :</label>
+      <textarea id="type" name="type" placeholder="Ex. : BTS (concret), BUT (équilibré), Licence (théorique), Prépa (exigeant), école privée spécialisée (design, audio, cinéma), école d’ingénieur post-bac…"></textarea>
+
+        <label for="alter">Besoin ou envie d’alternance :</label>
+      <textarea id="alter" name="alter" placeholder="Ex. : Oui / Non / Je suis ouvert mais pas sûr / J’aimerais un salaire pour financer mes études…"></textarea>
+
+        <label for="contraintes">Contraintes particulières :</label>
+      <textarea id="contraintes" name="contraintes" placeholder="Ex. : budget limité, besoin d’un logement en résidence, situation familiale, santé (fatigue, stress), handicap, besoin d’un environnement cadré..."></textarea>
+
+      <button type="submit" id="submit-btn">Let's Rock ! Envoie moi tout ça maintenant</button>
+      <div id="loader" class="loader hidden">Génération (presque magique) de ta réponse, merci de patienter...</div>
+    </form>
+
+        <p class="info">
       ⚠️ Les réponses sont générées automatiquement par une <strong>intelligence artificielle</strong>.
       Elles ne remplacent pas un entretien avec un conseiller d’orientation ou un professionnel,
       ni les informations officielles (établissements, Parcoursup, etc.).
     </p>
-
-    <form id="questionnaire-form">
-      <h2>1. Qui es-tu ?</h2>
-
-      <label for="prenom">Ton prénom (optionnel)</label>
-      <input type="text" id="prenom" name="prenom" placeholder="Ex. : Lina" />
-
-      <label for="classeActuelle">Ta classe / ton niveau actuel</label>
-      <input type="text" id="classeActuelle" name="classeActuelle" placeholder="Ex. : 3ème, 2nde générale, Terminale STMG, L1 psychologie..." />
-
-      <label for="pays">Pays et système scolaire</label>
-      <input type="text" id="pays" name="pays" placeholder="Ex. : France, Belgique, Suisse..." />
-
-      <h2>2. Tes goûts et tes forces</h2>
-
-      <label for="matieresPreferees">Matières que tu aimes bien</label>
-      <textarea id="matieresPreferees" name="matieresPreferees" placeholder="Ex. : français, histoire, SVT, maths, sport..."></textarea>
-
-      <label for="matieresDifficiles">Matières que tu trouves difficiles ou que tu n’aimes pas</label>
-      <textarea id="matieresDifficiles" name="matieresDifficiles" placeholder="Ex. : je n’aime pas les maths, je suis en difficulté en langues..."></textarea>
-
-      <h2>3. Ce que tu imagines pour la suite</h2>
-
-      <label for="ideesMetiers">Idées de métiers ou de domaines qui t’attirent</label>
-      <textarea id="ideesMetiers" name="ideesMetiers" placeholder="Ex. : travailler avec les enfants, informatique, dessin, commerce, soins aux personnes..."></textarea>
-
-      <label for="typeEtudes">Quel type d’études tu envisages ?</label>
-      <select id="typeEtudes" name="typeEtudes">
-        <option value="">Je ne sais pas encore</option>
-        <option value="etudes-courtes">Plutôt des études courtes (BTS, BUT, etc.)</option>
-        <option value="etudes-longues">Plutôt des études longues (licence, master, école…)</option>
-        <option value="apprentissage">Plutôt en apprentissage / alternance</option>
-        <option value="direct-travail">Plutôt travailler rapidement après le bac</option>
-      </select>
-
-      <h2>4. Contraintes et contexte</h2>
-
-      <label for="contraintes">Y a-t-il des contraintes particulières ?</label>
-      <textarea id="contraintes" name="contraintes" placeholder="Ex. : je veux rester dans ma région, budget limité, problème de santé, besoin d’aménager les études, etc."></textarea>
-
-      <label for="email">Email (optionnel – pour toi uniquement, l’IA ne l’utilise pas)</label>
-      <input type="email" id="email" name="email" placeholder="Ex. : ton.email@example.com" />
-
-      <button type="submit" id="submit-btn">Obtenir ma piste d’orientation</button>
-      <div id="loader" class="loader hidden">Génération de ta réponse, merci de patienter...</div>
-    </form>
 
     <div id="result-container" class="result hidden"></div>
   </div>

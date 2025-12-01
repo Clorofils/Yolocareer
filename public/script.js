@@ -8,15 +8,32 @@ form.addEventListener("submit", async (e) => {
 
   const formData = new FormData(form);
   const payload = {
-    prenom: formData.get("prenom") || "",
-    classeActuelle: formData.get("classeActuelle") || "",
-    pays: formData.get("pays") || "",
-    matieresPreferees: formData.get("matieresPreferees") || "",
-    matieresDifficiles: formData.get("matieresDifficiles") || "",
-    ideesMetiers: formData.get("ideesMetiers") || "",
-    typeEtudes: formData.get("typeEtudes") || "",
+    serie: formData.get("serie") || "",
+    terminale: formData.get("terminale") || "",
+    notes: formData.get("notes") || "",
+    reussi: formData.get("reussi") || "",
+    diffi: formData.get("diffi") || "",
+    mbti: formData.get("mbti") || "" ,
+    ressemble: formData.get("ressemble") || "",
+    parlepas: formData.get("parlepas") || "",
+    activités: formData.get("activités") || "",
+    passion: formData.get("passion") || "",
+    motiv: formData.get("motiv") || "",
+    evit: formData.get("evit") || "",
+    env: formData.get("env") || "",
+    rapport: formData.get("rapport") || "",
+    pref: formData.get("pref") || "",
+    stress: formData.get("stress") || "",
+    idées: formData.get("idées") || "",
+    raisons: formData.get("raisons") || "",
+    reco: formData.get("reco") || "",
+    geo: formData.get("geo") || "",
+    duree: formData.get("duree") || "",
+    type: formData.get("type") || "",
+    alter: formData.get("alter") || "",
     contraintes: formData.get("contraintes") || "",
     email: formData.get("email") || ""
+    
   };
 
   resultContainer.classList.add("hidden");
