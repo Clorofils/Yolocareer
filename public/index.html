@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Orientation scolaire – Assistant personnalisé</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f3f4f6;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 900px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+    h1 {
+      margin-top: 0;
+      text-align: center;
+    }
+    h2 {
+      margin-top: 2rem;
+    }
+    label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: 600;
+    }
+    input[type="text"],
+    input[type="email"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      margin-top: 0.3rem;
+      border-radius: 0.5rem;
+      border: 1px solid #d1d5db;
+      box-sizing: border-box;
+      font-size: 1rem;
+    }
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+    button {
+      margin-top: 1.5rem;
+      padding: 0.8rem 1.4rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      background: #2563eb;
+      color: white;
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .info {
+      font-size: 0.85rem;
+      color: #6b7280;
+      margin-top: 0.5rem;
+    }
+    .result {
+      margin-top: 2rem;
+      padding: 1rem 1.2rem;
+      border-radius: 0.75rem;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      white-space: pre-wrap;
+    }
+    .hidden {
+      display: none;
+    }
+    .loader {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      color: #4b5563;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Assistant d’orientation scolaire</h1>
+
+    <p>
+      Réponds aux questions ci-dessous pour recevoir une première piste d’orientation personnalisée.
+    </p>
+    <p class="info">
+      ⚠️ Les réponses sont générées automatiquement par une <strong>intelligence artificielle</strong>.
+      Elles ne remplacent pas un entretien avec un conseiller d’orientation ou un professionnel,
+      ni les informations officielles (établissements, Parcoursup, etc.).
+    </p>
+
+    <form id="questionnaire-form">
+      <h2>1. Qui es-tu ?</h2>
+
+      <label for="prenom">Ton prénom (optionnel)</label>
+      <input type="text" id="prenom" name="prenom" placeholder="Ex. : Lina" />
+
+      <label for="classeActuelle">Ta classe / ton niveau actuel</label>
+      <input type="text" id="classeActuelle" name="classeActuelle" placeholder="Ex. : 3ème, 2nde générale, Terminale STMG, L1 psychologie..." />
+
+      <label for="pays">Pays et système scolaire</label>
+      <input type="text" id="pays" name="pays" placeholder="Ex. : France, Belgique, Suisse..." />
+
+      <h2>2. Tes goûts et tes forces</h2>
+
+      <label for="matieresPreferees">Matières que tu aimes bien</label>
+      <textarea id="matieresPreferees" name="matieresPreferees" placeholder="Ex. : français, histoire, SVT, maths, sport..."></textarea>
+
+      <label for="matieresDifficiles">Matières que tu trouves difficiles ou que tu n’aimes pas</label>
+      <textarea id="matieresDifficiles" name="matieresDifficiles" placeholder="Ex. : je n’aime pas les maths, je suis en difficulté en langues..."></textarea>
+
+      <h2>3. Ce que tu imagines pour la suite</h2>
+
+      <label for="ideesMetiers">Idées de métiers ou de domaines qui t’attirent</label>
+      <textarea id="ideesMetiers" name="ideesMetiers" placeholder="Ex. : travailler avec les enfants, informatique, dessin, commerce, soins aux personnes..."></textarea>
+
+      <label for="typeEtudes">Quel type d’études tu envisages ?</label>
+      <select id="typeEtudes" name="typeEtudes">
+        <option value="">Je ne sais pas encore</option>
+        <option value="etudes-courtes">Plutôt des études courtes (BTS, BUT, etc.)</option>
+        <option value="etudes-longues">Plutôt des études longues (licence, master, école…)</option>
+        <option value="apprentissage">Plutôt en apprentissage / alternance</option>
+        <option value="direct-travail">Plutôt travailler rapidement après le bac</option>
+      </select>
+
+      <h2>4. Contraintes et contexte</h2>
+
+      <label for="contraintes">Y a-t-il des contraintes particulières ?</label>
+      <textarea id="contraintes" name="contraintes" placeholder="Ex. : je veux rester dans ma région, budget limité, problème de santé, besoin d’aménager les études, etc."></textarea>
+
+      <label for="email">Email (optionnel – pour toi uniquement, l’IA ne l’utilise pas)</label>
+      <input type="email" id="email" name="email" placeholder="Ex. : ton.email@example.com" />
+
+      <button type="submit" id="submit-btn">Obtenir ma piste d’orientation</button>
+      <div id="loader" class="loader hidden">Génération de ta réponse, merci de patienter...</div>
+    </form>
+
+    <div id="result-container" class="result hidden"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
